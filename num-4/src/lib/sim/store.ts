@@ -54,6 +54,7 @@ export const useSimStore = create<SimStore>()(
     ...createInitialState(),
     journal: createJournal('default', createInitialState()),
     pendingRequests: 0,
+    raid: null,
     ...createAircraftActions(set, get),
     ...createAirDefenseActions(set, get),
     ...createDiagnosticsActions(set),

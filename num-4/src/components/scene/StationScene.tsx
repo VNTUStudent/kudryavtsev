@@ -11,6 +11,7 @@ import { Canopy } from './Canopy'
 import { CAR_BOTTOM, EXIT_X, PUMP_X, carBody, carColor, carWidth, queueX } from './car-layout'
 import { CarSprite } from './CarSprite'
 import { dayNight } from './day-night'
+import { DroneRaid } from './DroneRaid'
 import { HoseLayer } from './HoseLayer'
 import { PriceTotem } from './PriceTotem'
 import { PumpSprite, RefuelBadge } from './PumpSprite'
@@ -126,6 +127,7 @@ export function StationScene({ onSelectCar }: { onSelectCar: (carId: string) => 
           />
         )
       })}
+      <DroneRaid />
       {state.activeEvents.some((active) => active.event.category === 'crisis') && (
         <div className="crisis-vignette pointer-events-none absolute inset-0 z-35 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(180,20,20,0.55))]" />
       )}
