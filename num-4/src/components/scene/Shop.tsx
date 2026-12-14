@@ -1,5 +1,7 @@
 'use client'
 
+import { RadarDish } from './RadarDish'
+
 export function Shop({ night }: { night: number }) {
   const windowLit = night > 0.4
   return (
@@ -10,6 +12,7 @@ export function Shop({ night }: { night: number }) {
     >
       <rect x="1050" y="255" width="350" height="215" fill="#f3e6c8" />
       <rect x="1050" y="460" width="350" height="10" fill="#d9c8a4" />
+      <RadarDish x={1356} y={236} />
       <rect x="1038" y="236" width="374" height="22" rx="5" fill="#2a4d8f" />
       <rect x="1038" y="252" width="374" height="6" fill="#1f3d7a" />
       <rect x="1100" y="278" width="250" height="38" rx="5" fill="#14213d" />

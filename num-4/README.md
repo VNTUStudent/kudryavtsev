@@ -42,6 +42,7 @@ The server is stateless (Vercel): the client sends the numbers the server needs 
 
 - **Aircraft** — three types with a tank size and allowed fuels, sold at a premium tariff. The order drains a reservoir and pays the station.
 - **ППО** — a drone wave is resolved on the server with a seeded RNG (same request, same result). Leaked drones destroy fuel in a reservoir and cost a repair fee. Ammo is bought with money.
+- **Шахеди та ППО на даху** — after each engagement result the scene plays a one-shot raid driven by the store field `raid` (`src/lib/sim/raid.ts`): Shahed-136 drones fly in from the right, intercepted ones are hit by tracers from the roof turret and burst, leaked ones explode at the pumps (fuel type picks the pump) and burn. Red alert vignette and a result chip accompany it; a radar dish rotates on the shop roof.
 - **Журнал запитів** — last requests with status, duration and error code, plus diagnostic buttons that trigger every error class on demand. Requests, refuelings, waves and ammo purchases also land in the NDJSON journal.
 
 The tick engine from num-3 is untouched (`bun test`: 26 tests, regression baseline unchanged).

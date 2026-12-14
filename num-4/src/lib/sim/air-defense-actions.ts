@@ -11,6 +11,7 @@ import {
 } from './constants'
 import { fmtMoney } from './format'
 import { appendJournal } from './logging/journal'
+import { createRaidReport } from './raid'
 import type { GetState, SetState, SimStore } from './store-types'
 
 const ENDPOINT = '/api/air-defense/engage'
@@ -21,6 +22,7 @@ function applyEngagement(state: SimStore, result: AirDefenseResult): void {
     state.reservoirs[fuel] = Math.max(0, state.reservoirs[fuel] - DRONE_DAMAGE_LITERS)
   }
   state.balance -= result.damageFee
+  state.raid = createRaidReport(state.raid, result)
   state.journal = appendJournal(state.journal, {
     kind: 'drones-engaged',
     tick: state.tick,

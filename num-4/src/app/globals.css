@@ -192,3 +192,257 @@
   stroke-dasharray: 6 4;
   animation: hose-dash 0.9s linear infinite;
 }
+@keyframes shahed-prop {
+  from {
+    transform: scaleY(0.55);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes raid-leak-path {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: linear;
+  }
+  65% {
+    transform: translate(var(--x1), var(--y1));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(var(--x2), var(--y2));
+  }
+}
+
+@keyframes raid-hit-path {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: linear;
+  }
+  50% {
+    transform: translate(var(--x1), var(--y1));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(var(--x2), var(--y2));
+  }
+}
+
+@keyframes raid-leak-tilt {
+  0%,
+  60% {
+    transform: rotate(var(--tilt1));
+  }
+  72%,
+  100% {
+    transform: rotate(var(--tilt2));
+  }
+}
+
+@keyframes raid-hit-tilt {
+  0%,
+  50% {
+    transform: rotate(var(--tilt1));
+  }
+  100% {
+    transform: rotate(var(--spin));
+  }
+}
+
+@keyframes raid-leak-fade {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes raid-hit-fade {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes raid-burn {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  53% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes raid-fireball {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes raid-core-flash {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  8% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes raid-tracer {
+  0% {
+    stroke-dashoffset: 0.22;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -0.85;
+    opacity: 0;
+  }
+}
+
+@keyframes raid-linger {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes raid-flame {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  33% {
+    transform: scale(0.86, 1.2);
+  }
+  66% {
+    transform: scale(1.1, 0.9);
+  }
+}
+
+@keyframes raid-smoke {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-300%) scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes raid-alert-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes raid-alert-envelope {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes raid-chip-life {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes raid-chip-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes raid-chip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.shahed-propeller {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shahed-prop 80ms linear infinite alternate;
+}
+
+.radar-dish {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-sweep 2.6s ease-in-out infinite alternate;
+}
